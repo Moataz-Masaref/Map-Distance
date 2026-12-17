@@ -1,5 +1,5 @@
-// v11 – غيّر الرقم ده مع كل تحديث عشان الموبايل ياخد النسخة الجديدة
-const APP = 'map-app-v11';
+// v12 – غيّر الرقم ده مع كل تحديث عشان الموبايل ياخد النسخة الجديدة
+const APP = 'map-app-v12';
 const TILES = 'map-tiles';
 const MAX_TILES = 1500;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
@@ -31,7 +31,9 @@ self.addEventListener('fetch', e => {
     return;
   }
   // ملفات التطبيق: من النت الأول عشان التحديثات توصل، ولو مفيش نت من الكاش
-  e.respondWith(fetch(req).then(r => {
+  // v12: same-origin بيتحقق من السيرفر كل مرة (مش من كاش المتصفح) عشان التحديث يوصل على طول
+  const same = url.startsWith(self.location.origin);
+  e.respondWith(fetch(req, same ? {cache:'no-cache'} : undefined).then(r => {
     if (url.startsWith(self.location.origin) || url.includes('unpkg.com')) { const copy = r.clone(); caches.open(APP).then(c => c.put(req, copy)); }
     return r;
   }).catch(() => caches.match(req, {ignoreSearch: true}).then(m => m || caches.match('./index.html'))));
