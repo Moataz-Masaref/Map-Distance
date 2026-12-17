@@ -1,5 +1,5 @@
-// v9 – غيّر الرقم ده مع كل تحديث عشان الموبايل ياخد النسخة الجديدة
-const APP = 'map-app-v9';
+// v10 – غيّر الرقم ده مع كل تحديث عشان الموبايل ياخد النسخة الجديدة
+const APP = 'map-app-v10';
 const TILES = 'map-tiles';
 const MAX_TILES = 1500;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
